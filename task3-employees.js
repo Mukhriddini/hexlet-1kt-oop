@@ -1,47 +1,43 @@
-/*
-  Задание 3. Сотрудники (наследование, super, полиморфизм)
- 
-  Сделайте класс Employee и наследников Manager и Intern:
- 
-    new Employee('Аня').salary();          // 60000
-    new Employee('Аня').describe();        // 'Аня: 60000 ₽'
-    new Manager('Борис', 25000).salary();  // 85000 — super.salary() + премия
-    new Intern('Вика').salary();           // 20000
-    totalSalary([dev, boss, intern]);      // сумма зарплат, без if и instanceof
- 
-  describe() пишем один раз — в Employee. Наследники пишут только salary().
- 
-  Запуск: node task3-employees.js — все строки должны стать ✅
- */
+
 'use strict';
 
 class Employee {
   constructor(name) {
-    // сохраните name
+    this.name = name;
   }
 
   salary() {
-    return 0; // должно быть 60000
+    return 60000;
   }
 
   describe() {
-    // `${имя}: ${зарплата} ₽` — зарплату получите через this.salary()
+    return `${this.name}: ${this.salary()} ₽`;
   }
 }
 
 class Manager extends Employee {
-  // конструктор (name, bonus) и salary(): super.salary() + премия
+  constructor(name, bonus) {
+    super(name);
+    this.bonus = bonus;
+  }
+
+  salary() {
+    return super.salary() + this.bonus;
+  }
 }
 
 class Intern extends Employee {
-  // salary(): 20000
+  salary() {
+    return 20000;
+  }
 }
 
 function totalSalary(employees) {
-  // сумма salary() всех сотрудников
+  return employees.reduce((total, employee) => total + employee.salary(), 0);
 }
 
 // ===== Проверки — не меняйте код ниже =====
+
 const show = v => JSON.stringify(v, (k, x) => (x === undefined ? 'undefined' : x));
 
 function check(title, fn, expected) {
@@ -55,8 +51,8 @@ function check(title, fn, expected) {
     console.log(`✅ ${title}`);
   } else {
     console.log(`❌ ${title}`);
-    console.log(`     ждали:    ${show(expected)}`);
-    console.log(`     получили: ${show(actual)}`);
+    console.log(`ждали: ${show(expected)}`);
+    console.log(`получили: ${show(actual)}`);
   }
 }
 
@@ -97,4 +93,9 @@ check(
   105,
 );
 
-check('totalSalary', () => totalSalary([new Employee('Аня'), new Manager('Борис', 25000), new Intern('Вика')]), 165000);
+check(
+  'totalSalary',
+  () => totalSalary([new Employee('Аня'), new Manager('Борис', 25000), new Intern('Вика')]),
+  165000,
+);
+
